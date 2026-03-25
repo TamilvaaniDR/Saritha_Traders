@@ -11,6 +11,7 @@ const analyticsRoutes = require("./routes/analyticsRoutes");
 const inventoryRoutes = require("./routes/inventoryRoutes");
 const forecastRoutes = require("./routes/forecastRoutes");
 const exportRoutes = require("./routes/exportRoutes");
+const productsRoutes = require("./routes/productsRoutes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
 const app = express();
@@ -33,11 +34,12 @@ app.use("/api/analytics", analyticsRoutes);
 app.use("/api/inventory", inventoryRoutes);
 app.use("/api/forecast", forecastRoutes);
 app.use("/api/export", exportRoutes);
+app.use("/api/products", productsRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
+const PORT = 5001;
 connectDB().then(() => {
   server.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);

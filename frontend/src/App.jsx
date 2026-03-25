@@ -10,6 +10,7 @@ import FilterBasedAnalyticsPage from "./pages/admin/FilterBasedAnalyticsPage";
 import InventoryPage from "./pages/admin/InventoryPage";
 import CreateOrderPage from "./pages/user/CreateOrderPage";
 import MyOrdersPage from "./pages/user/MyOrdersPage";
+import ProductsPage from "./pages/user/ProductsPage";
 import { useAuth } from "./context/AuthContext";
 import { defaultRoute, STAFF_ROLES } from "./utils/defaultRoute";
 
@@ -86,6 +87,14 @@ const App = () => {
           element={
             <ProtectedRoute roles={STAFF_ROLES}>
               <MyOrdersPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/user/products"
+          element={
+            <ProtectedRoute roles={STAFF_ROLES}>
+              <ProductsPage />
             </ProtectedRoute>
           }
         />

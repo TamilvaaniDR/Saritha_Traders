@@ -19,7 +19,8 @@ const AppLayout = () => {
   ];
   const staffLinks = [
     { to: "/user/create-order", label: "Create Order" },
-    { to: "/user/my-orders", label: "My Orders" }
+    { to: "/user/my-orders", label: "My Orders" },
+    { to: "/user/products", label: "Products" }
   ];
 
   let links = staffLinks;
